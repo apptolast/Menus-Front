@@ -12,6 +12,7 @@ import com.apptolast.menufrontend.features.home.presentation.HomeViewModel
 import com.apptolast.menufrontend.features.login.presentation.LoginViewModel
 import com.apptolast.menufrontend.features.menu.presentation.MenuViewModel
 import com.apptolast.menufrontend.features.profile.presentation.ProfileViewModel
+import com.apptolast.menufrontend.features.scanner.presentation.ScannerViewModel
 import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
@@ -32,6 +33,7 @@ val viewModelModule = module {
     viewModelOf(::MenuViewModel)
     viewModelOf(::ProfileViewModel)
     viewModelOf(::DishDetailViewModel)
+    viewModelOf(::ScannerViewModel)
 }
 
 fun initKoin(config: KoinAppDeclaration? = null) {

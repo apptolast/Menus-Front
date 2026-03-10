@@ -69,6 +69,13 @@
     <string name="allergen_sesame">Sésamo</string>
     <string name="allergen_lupin">Altramuces</string>
 
+    <!-- Scanner -->
+    <string name="scanner_title">Escanear QR</string>
+    <string name="scanner_hint">Apunta al código QR del restaurante para ver su carta</string>
+    <string name="scanner_invalid_qr">Código QR no válido. Inténtalo de nuevo.</string>
+    <string name="scanner_retry">Reintentar</string>
+    <string name="scanner_demo_button">Demo: Escanear restaurante</string>
+
     <!-- Favorites -->
     <string name="favorites_empty_title">Sin favoritos aún</string>
     <string name="favorites_empty_message">Explora restaurantes y márcalos como favoritos para verlos aquí</string>

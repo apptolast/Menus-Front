@@ -67,6 +67,13 @@
     <string name="allergen_sesame">Sesame</string>
     <string name="allergen_lupin">Lupin</string>
 
+    <!-- Scanner -->
+    <string name="scanner_title">Scan QR</string>
+    <string name="scanner_hint">Point at the restaurant\'s QR code to see their menu</string>
+    <string name="scanner_invalid_qr">Invalid QR code. Try again.</string>
+    <string name="scanner_retry">Retry</string>
+    <string name="scanner_demo_button">Demo: Scan restaurant</string>
+
     <!-- Favorites -->
     <string name="favorites_empty_title">No favorites yet</string>
     <string name="favorites_empty_message">Explore restaurants and mark them as favorites to see them here</string>

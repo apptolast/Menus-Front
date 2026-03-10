@@ -16,9 +16,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +47,7 @@ import com.apptolast.menufrontend.resources.Res
 import com.apptolast.menufrontend.resources.app_name
 import com.apptolast.menufrontend.resources.home_nearby_title
 import com.apptolast.menufrontend.resources.home_see_all
+import com.apptolast.menufrontend.resources.scanner_title
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -53,6 +56,7 @@ fun HomeScreenRoot(
     onRestaurantClick: (String) -> Unit,
     onNavigateToFavorites: () -> Unit,
     onNavigateToProfile: () -> Unit,
+    onNavigateToScanner: () -> Unit,
     viewModel: HomeViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -75,6 +79,7 @@ fun HomeScreenRoot(
                 BottomNavTab.PROFILE -> onNavigateToProfile()
             }
         },
+        onScanClick = onNavigateToScanner,
     )
 }
 
@@ -84,6 +89,7 @@ fun HomeScreen(
     state: HomeState,
     onAction: (HomeAction) -> Unit,
     onTabSelected: (BottomNavTab) -> Unit,
+    onScanClick: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -124,6 +130,18 @@ fun HomeScreen(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = onScanClick,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.QrCodeScanner,
+                    contentDescription = stringResource(Res.string.scanner_title),
+                )
+            }
         },
         bottomBar = {
             BottomNavigationBar(

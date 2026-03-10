@@ -11,6 +11,7 @@ import com.apptolast.menufrontend.features.home.presentation.HomeScreenRoot
 import com.apptolast.menufrontend.features.login.presentation.LoginScreenRoot
 import com.apptolast.menufrontend.features.menu.presentation.MenuScreenRoot
 import com.apptolast.menufrontend.features.profile.presentation.ProfileScreenRoot
+import com.apptolast.menufrontend.features.scanner.presentation.ScannerScreenRoot
 
 @Composable
 fun Navigation() {
@@ -46,6 +47,7 @@ fun Navigation() {
                 },
                 onNavigateToFavorites = { navigateToTab(FavoritesRoute) },
                 onNavigateToProfile = { navigateToTab(ProfileRoute) },
+                onNavigateToScanner = { navController.navigate(ScannerRoute) },
             )
         }
 
@@ -89,6 +91,17 @@ fun Navigation() {
             DishDetailScreenRoot(
                 dishId = route.dishId,
                 restaurantId = route.restaurantId,
+                onNavigateBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<ScannerRoute> {
+            ScannerScreenRoot(
+                onNavigateToMenu = { restaurantId ->
+                    navController.navigate(MenuRoute(restaurantId)) {
+                        popUpTo(ScannerRoute) { inclusive = true }
+                    }
+                },
                 onNavigateBack = { navController.popBackStack() },
             )
         }

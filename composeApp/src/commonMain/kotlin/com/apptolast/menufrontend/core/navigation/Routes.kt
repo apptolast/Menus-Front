@@ -21,3 +21,6 @@ data class MenuRoute(val restaurantId: String) : Destination
 
 @Serializable
 data class DishDetailRoute(val dishId: String, val restaurantId: String) : Destination
+
+@Serializable
+data object ScannerRoute : Destination
