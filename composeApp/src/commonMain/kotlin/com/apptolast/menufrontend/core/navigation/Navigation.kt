@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.apptolast.menufrontend.features.dishdetail.presentation.DishDetailScreenRoot
+import com.apptolast.menufrontend.features.favorites.presentation.FavoritesScreenRoot
 import com.apptolast.menufrontend.features.home.presentation.HomeScreenRoot
 import com.apptolast.menufrontend.features.login.presentation.LoginScreenRoot
 import com.apptolast.menufrontend.features.menu.presentation.MenuScreenRoot
@@ -14,6 +15,14 @@ import com.apptolast.menufrontend.features.profile.presentation.ProfileScreenRoo
 @Composable
 fun Navigation() {
     val navController = rememberNavController()
+
+    fun navigateToTab(route: Any) {
+        navController.navigate(route) {
+            popUpTo(HomeRoute) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
 
     NavHost(
         navController = navController,
@@ -35,30 +44,18 @@ fun Navigation() {
                 onRestaurantClick = { restaurantId ->
                     navController.navigate(MenuRoute(restaurantId))
                 },
-                onNavigateToFavorites = {
-                    navController.navigate(FavoritesRoute) {
-                        launchSingleTop = true
-                    }
-                },
-                onNavigateToProfile = {
-                    navController.navigate(ProfileRoute) {
-                        launchSingleTop = true
-                    }
-                },
+                onNavigateToFavorites = { navigateToTab(FavoritesRoute) },
+                onNavigateToProfile = { navigateToTab(ProfileRoute) },
             )
         }
 
         composable<FavoritesRoute> {
-            HomeScreenRoot(
+            FavoritesScreenRoot(
                 onRestaurantClick = { restaurantId ->
                     navController.navigate(MenuRoute(restaurantId))
                 },
-                onNavigateToFavorites = { },
-                onNavigateToProfile = {
-                    navController.navigate(ProfileRoute) {
-                        launchSingleTop = true
-                    }
-                },
+                onNavigateToExplore = { navigateToTab(HomeRoute) },
+                onNavigateToProfile = { navigateToTab(ProfileRoute) },
             )
         }
 
@@ -69,16 +66,8 @@ fun Navigation() {
                         popUpTo(0) { inclusive = true }
                     }
                 },
-                onNavigateToExplore = {
-                    navController.navigate(HomeRoute) {
-                        launchSingleTop = true
-                    }
-                },
-                onNavigateToFavorites = {
-                    navController.navigate(FavoritesRoute) {
-                        launchSingleTop = true
-                    }
-                },
+                onNavigateToExplore = { navigateToTab(HomeRoute) },
+                onNavigateToFavorites = { navigateToTab(FavoritesRoute) },
             )
         }
 

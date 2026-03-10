@@ -7,6 +7,7 @@ import com.apptolast.menufrontend.data.repository.AuthRepository
 import com.apptolast.menufrontend.data.repository.RestaurantRepository
 import com.apptolast.menufrontend.data.repository.UserRepository
 import com.apptolast.menufrontend.features.dishdetail.presentation.DishDetailViewModel
+import com.apptolast.menufrontend.features.favorites.presentation.FavoritesViewModel
 import com.apptolast.menufrontend.features.home.presentation.HomeViewModel
 import com.apptolast.menufrontend.features.login.presentation.LoginViewModel
 import com.apptolast.menufrontend.features.menu.presentation.MenuViewModel
@@ -27,6 +28,7 @@ val repositoryModule = module {
 val viewModelModule = module {
     viewModelOf(::LoginViewModel)
     viewModelOf(::HomeViewModel)
+    viewModelOf(::FavoritesViewModel)
     viewModelOf(::MenuViewModel)
     viewModelOf(::ProfileViewModel)
     viewModelOf(::DishDetailViewModel)

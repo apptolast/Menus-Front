@@ -67,6 +67,10 @@
     <string name="allergen_sesame">Sesame</string>
     <string name="allergen_lupin">Lupin</string>
 
+    <!-- Favorites -->
+    <string name="favorites_empty_title">No favorites yet</string>
+    <string name="favorites_empty_message">Explore restaurants and mark them as favorites to see them here</string>
+
     <!-- Common -->
     <string name="loading">Loading...</string>
     <string name="error_generic">An error occurred</string>
